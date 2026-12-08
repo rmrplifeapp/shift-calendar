@@ -1,4 +1,4 @@
-const CACHE = 'shift-calendar-v1';
+const CACHE = 'shift-calendar-v2';
 
 const ASSETS = [
   './',

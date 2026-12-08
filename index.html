@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101522">
+  <meta name="description" content="Личный календарь смен 3/3">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>SHIFT — календарь смен</title>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="brand-mark">S</span>
+        <span>SHIFT<span class="brand-muted"> / CALENDAR</span></span>
+      </a>
+      <button id="themeToggle" class="icon-btn">☼</button>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">ТВОЙ РИТМ · ТВОИ ПРАВИЛА</p>
+        <h1>Рабочий график<br><span>под контролем.</span></h1>
+        <p class="subhead">Планируй смены, отдых и личное время в одном месте.</p>
+      </div>
+      <div class="hero-orb">
+        <div class="orb-inner">3<span>/</span>3</div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <article class="stat-card">
+        <span class="stat-label">СЕГОДНЯ</span>
+        <strong id="todayStatus">—</strong>
+        <small id="todayDate">—</small>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">РАБОЧИХ ДНЕЙ</span>
+        <strong id="workCount">—</strong>
+        <small>в этом месяце</small>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">ВЫХОДНЫХ</span>
+        <strong id="offCount">—</strong>
+        <small>в этом месяце</small>
+      </article>
+    </section>
+
+    <section class="calendar-panel">
+      <div class="calendar-head">
+        <div>
+          <p class="eyebrow">ТВОЙ КАЛЕНДАРЬ</p>
+          <h2 id="monthTitle">—</h2>
+        </div>
+        <div class="month-nav">
+          <button id="prevMonth" class="nav-btn">←</button>
+          <button id="nextMonth" class="nav-btn">→</button>
+        </div>
+      </div>
+
+      <div class="weekdays">
+        <span>ПН</span><span>ВТ</span><span>СР</span>
+        <span>ЧТ</span><span>ПТ</span><span>СБ</span><span>ВС</span>
+      </div>
+
+      <div id="calendarGrid" class="calendar-grid"></div>
+
+      <div class="legend">
+        <span><i class="dot day"></i>Дневная</span>
+        <span><i class="dot night"></i>Ночная</span>
+        <span><i class="dot off"></i>Выходной</span>
+        <span><i class="dot custom"></i>Изменённый день</span>
+      </div>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">ВЫБРАННАЯ ДАТА</p>
+            <h3 id="selectedDate">Выбери день</h3>
+          </div>
+          <span class="selected-icon">✳</span>
+        </div>
+
+        <p id="selectedDescription" class="muted">
+          Нажми на день в календаре, чтобы изменить его тип.
+        </p>
+
+        <div class="shift-actions">
+          <button class="shift-choice day-choice" data-type="day">
+            <span class="choice-symbol">☀</span>Дневная
+          </button>
+          <button class="shift-choice night-choice" data-type="night">
+            <span class="choice-symbol">☾</span>Ночная
+          </button>
+          <button class="shift-choice off-choice" data-type="off">
+            <span class="choice-symbol">⌂</span>Выходной
+          </button>
+        </div>
+
+        <button id="resetSelected" class="text-btn">
+          Вернуть по графику
+        </button>
+      </article>
+
+      <article class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">АВТОМАТИЗАЦИЯ</p>
+            <h3>Настрой график 3/3</h3>
+          </div>
+          <span class="settings-icon">⚙</span>
+        </div>
+
+        <p class="muted">
+          Укажи дату, когда началась первая дневная смена.
+          Календарь рассчитает цикл:
+          3 дня / 3 выходных / 3 ночи / 3 выходных.
+        </p>
+
+        <label for="anchorDate">Первый день дневной смены</label>
+        <input id="anchorDate" type="date">
+
+        <div class="setting-note">
+          <span class="note-dot"></span>
+          Изменения сохраняются автоматически на этом устройстве.
+        </div>
+
+        <button id="applySchedule" class="primary-btn">
+          Применить график <span>↗</span>
+        </button>
+      </article>
+    </section>
+
+    <footer>
+      <span>SHIFT CALENDAR</span>
+      <span>Сделано для твоего ритма.</span>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

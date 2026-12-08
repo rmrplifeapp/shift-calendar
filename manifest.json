@@ -1,7 +1,8 @@
+
 {
-  "name": "Shift — календарь смен",
-  "short_name": "Shift",
-  "description": "Личный календарь рабочего графика 3/3",
+  "name": "Рабочий календарь",
+  "short_name": "Календарь",
+  "description": "Личный календарь рабочих смен 3/3",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -10,10 +11,10 @@
   "lang": "ru",
   "icons": [
     {
-      "src": "icon.svg",
+      "src": "./A9935651-9C05-4C8B-AC64-0AC21CE513D5.png",
       "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }

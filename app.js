@@ -173,9 +173,21 @@ function render() {
     cell.append(num, tag);
 
     cell.addEventListener('click', () => {
-      selected = key;
-      render();
-    });
+  selected = key;
+
+  if (!isCustom(key)) {
+    overrides[key] = 'day';
+  } else if (overrides[key] === 'day') {
+    overrides[key] = 'night';
+  } else if (overrides[key] === 'night') {
+    overrides[key] = 'off';
+  } else {
+    delete overrides[key];
+  }
+
+  save();
+  render();
+});
 
     grid.appendChild(cell);
   }

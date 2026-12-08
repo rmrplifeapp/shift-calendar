@@ -1,0 +1,19 @@
+{
+  "name": "Shift — календарь смен",
+  "short_name": "Shift",
+  "description": "Личный календарь рабочего графика 3/3",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0f18",
+  "theme_color": "#101522",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
